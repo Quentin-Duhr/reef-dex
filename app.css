@@ -66,3 +66,4 @@ i{font-style:italic}
 .stat{padding:8px 18px}
 .stat .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--g3)}
 .empty{color:var(--g1);padding:30px 18px;text-align:center}
+.regs{display:flex;gap:6px;margin:6px 0 2px}.regs button{font-size:13px;color:var(--g1);padding:4px 0;margin-right:12px;border-bottom:2px solid transparent}.regs button.on{color:#fff;border-color:#fff}
