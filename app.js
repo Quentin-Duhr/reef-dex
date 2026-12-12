@@ -36,7 +36,7 @@ function dex(){
   <div class="chips">${['tous','vus','à voir'].map(f=>`<button class="chip ${st.filtre==f?'on':''}" onclick="st.filtre='${f}';dex()">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}
   <span style="width:1px;background:#2a2a2a;flex:none"></span>
   ${fams.map((f,k)=>`<button class="chip ${st.fam==f?'on':''}" onclick="setFam(${k})">${f}</button>`).join('')}</div>
-  <div class="grid">${list.map(({d,i})=>`<button class="card ${vus.has(d.id)?'':'unseen'}" onclick="go('f/${d.id}')">
+  <div class="grid">${list.map(({d,i})=>`<button class="card" onclick="go('f/${d.id}')">
    <div class="ph">${img(d)}</div><span class="num">${num(i)}</span><span class="seen ${vus.has(d.id)?'on':''}"></span>
    <div class="tx"><div class="nm">${d.fr}</div><div class="sc">${d.sci}</div><div style="margin-top:4px">${chip(d.iucn)}</div></div></button>`).join('')||'<div class="empty">Aucun corail</div>'}</div>${nav('dex')}`;
   const inp=$('#q');inp.oninput=e=>{st.q=e.target.value;const p=inp.selectionStart;dex();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
@@ -66,10 +66,10 @@ function toggleVu(id){vus.has(id)?vus.delete(id):vus.add(id);save();fiche(id)}
 
 function collection(){
   const g={};L.forEach(d=>{g[d.groupe]=g[d.groupe]||[0,0];g[d.groupe][1]++;if(vus.has(d.id))g[d.groupe][0]++});
-  const seen=L.map((d,i)=>({d,i})).filter(({d})=>vus.has(d.id));
+  const seen=L.map((d,i)=>({d,i}));
   $('#app').innerHTML=`<div class="top"><h1>Collection</h1><div class="sub">${REG[reg].n} · ${nvus()} coraux vus sur ${L.length}</div><div class="bar"><b style="width:${nvus()/L.length*100}%"></b></div></div>
   <div class="stat">${Object.entries(g).map(([k,[a,b]])=>`<div class="row"><span>${k}</span><span style="color:${a==b?'#fff':'#8a8a8a'}">${a} / ${b}</span></div>`).join('')}</div>
-  <div class="grid" style="margin-top:14px">${seen.map(({d,i})=>`<button class="card" onclick="go('f/${d.id}')"><div class="ph">${img(d)}</div><span class="num">${num(i)}</span><div class="tx"><div class="nm">${d.fr}</div></div></button>`).join('')||'<div class="empty">Pas encore de corail vu. Ouvre une fiche et touche « Je l\'ai vu ».</div>'}</div>${nav('col')}`;
+  <div class="grid" style="margin-top:14px">${seen.map(({d,i})=>`<button class="card ${vus.has(d.id)?'':'unseen'}" onclick="go('f/${d.id}')"><div class="ph">${img(d)}</div><span class="num">${num(i)}</span><div class="tx"><div class="nm">${d.fr}</div></div></button>`).join('')}</div>${nav('col')}`;
 }
 
 function info(){
